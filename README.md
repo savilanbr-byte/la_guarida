@@ -1,0 +1,203 @@
+# Mesa del DM
+
+Plataforma para llevar una campaña de D&D en la misma mesa: una pantalla central (TV) con el mapa y la narración, el celular de cada jugador con su ficha, y un panel para el Dungeon Master. Todo se sincroniza en vivo con Firebase.
+
+Dirección de la app: https://savilanbr-byte.github.io/la_guarida/ (copia de [d-d](https://github.com/savilanbr-byte/d-d) para otro grupo)
+
+## Primeros pasos
+
+1. **DM:** entra a **DM**. La primera vez pide el nombre de la campaña y crea el PIN del DM.
+2. **Personajes:** el DM los crea en **DM → Personajes**, o cada jugador crea el suyo en **Mi personaje → Crear personaje**. Cada ficha tiene su propio PIN.
+3. **Imágenes:** el DM sube mapas, retratos e ilustraciones en **DM → Biblioteca**.
+4. **A jugar:** la pantalla central va en **Mesa → Modo TV**. Cada jugador abre su ficha en el celular; cuando le toca en combate, su ficha lo avisa (y el celular vibra si lo permite).
+
+## Qué hace cada parte
+
+| Sección | Para qué |
+|---|---|
+| **Mesa** | Lugar, alerta, mapa con fichas (o una ilustración), iniciativa con la ronda y a quién le toca, ambiente (día, momento, luz, clima, temperatura y sus reglas), relojes de amenaza, el texto de la entrada de Historia cuya imagen se muestra (a la derecha), quién está en escena, y el grupo con PV y estados a lo ancho abajo. |
+| **Mi personaje** | Ficha viva: PV, espacios de conjuro, concentración, recursos con usos, estados, ataques, conjuros, pistas privadas, notas, atributos, rasgos y equipo. Se edita con **Editar ficha**. |
+| **Historia** | Enciclopedia de la campaña (mundo, personajes no jugadores, lugares, objetos, inscripciones, misterios), galería con las imágenes que el DM ya reveló, pistas del grupo y el diario de cada jugador (lo ven solo él y el DM; el DM ve todos los diarios). |
+| **Reglas** | Las reglas de jugador del SRD 5.2.1 en español (cómo jugar, creación de personajes, clases, orígenes, dotes, equipo, conjuros y glosario), con índice y buscador. |
+| **DM → Mesa** | Combate (preparar iniciativa, tirar d20 para enemigos, siguiente turno, rondas), tiradas del DM (ataques con ventaja o desventaja, daño, críticos y tiradas libres; solo las ve el DM), enemigos y aliados en escena (desde el banco o a mano, con PV, daño y curación, ataques para tirar, perfil y opción de ocultarlos de la mesa), ambiente, relojes, pistas del grupo, mapa y fichas, escena y descansos. |
+| **DM → Banco PNJ** | Plantillas reutilizables de enemigos, aliados y personajes no jugadores (CA, PV, dados de golpe, iniciativa, atributos, ataques, rasgos, acciones y notas del DM), ordenadas por grupo y con buscador. «A escena» crea copias numeradas (Bandido 1, Bandido 2…) con sus propios PV y estados; pueden llegar ocultas, con PV tirados y, si hay combate, con su iniciativa ya tirada. La mesa y los celulares solo ven su salud aproximada: Ileso, Herido, Malherido o A punto de caer. Importar y exportar en `.json`. |
+| **DM → Personajes** | Crear, editar y borrar fichas, ver cualquier ficha, mandar pistas privadas, anotar secretos del DM (no los ve el jugador) e importar o exportar fichas en un archivo `.json`. |
+| **DM → Biblioteca** | Subir imágenes (llegan sin revelar), revelarlas en la Galería o mostrarlas en la mesa (eso también las revela), llenar la Historia una por una o importando un archivo, organizarla en grupos plegables (y ordenar sus entradas con ↑ ↓), y revelar cada entrada cuando el grupo la descubra. |
+| **DM → Reglas** | Las reglas del DM del SRD 5.2.1 (herramientas del juego, objetos mágicos, monstruos y animales). Su buscador encuentra también las reglas de jugador. |
+| **DM → Ajustes** | Nombre de la campaña, PIN del DM, PINs de los personajes y borrar la campaña. |
+
+## DM → Personajes: vista de cada personaje
+
+- Arriba, una fila con todos los personajes (retrato, clase, nivel, PV y una ✦ si tiene subida de nivel pendiente); al tocar uno se abre su vista.
+- **Al centro, su retrato** con la CA en una insignia y la barra de PV; **alrededor, su equipo equipado**: armadura, mano principal, mano secundaria (escudo o segunda arma), otras armas, accesorios y la bolsa de monedas. La × de cada casilla lo pasa a la mochila.
+- **Debajo**: iniciativa, velocidad, competencia, percepción pasiva, CD y ataque de conjuro; los seis atributos con modificador grande, puntuación y salvación (resaltada si es competente); las 18 habilidades (resaltadas las competentes); la mochila (con botón Equipar), recursos, magia, rasgos y secretos del DM.
+- Botones: Subir de nivel, Ficha completa, Editar, Pista privada y Borrar.
+
+## Mascotas
+
+- **Solo el DM** da, edita o quita la mascota de un personaje, en DM → Personajes (debajo de las habilidades): desde una plantilla del **banco de PNJ** (se llenan sus datos) o a mano: nombre, especie, CA, PV, velocidad, iniciativa, retrato, ataques y notas. Ahí mismo tiene Daño y Curar.
+- El jugador la ve en su ficha (solo lectura) y en la pestaña Combate; el grupo de la Mesa muestra 🐾 con su vida.
+- **En combate** tiene su propio turno (al preparar se marca junto a su dueño), el jugador ataca con ella desde su panel Atacar y las criaturas la pueden elegir como objetivo. Con 0 PV queda fuera y se salta su turno. El descanso largo le devuelve la vida.
+
+## Creador de personajes
+
+- **Paso a paso:** Especie → Clase → Trasfondo → Atributos → Habilidades → Equipo → Conjuros (si es lanzador) → Apariencia → Identidad → Resumen. Cada opción es una tarjeta con su emblema y lo que aporta; no deja avanzar si falta algo.
+- **Datos del SRD 5.2.1:** 9 especies (con su linaje o legado), 12 clases (nivel 1), 4 trasfondos, en `reglas/creador.json` (se genera con `python3 herramientas/extraer_creador.py reglas/reglas-jugador.json reglas/creador.json`).
+- **Atributos por compra de puntos:** 27 puntos, de 8 a 15 (costes del SRD), con el reparto sugerido por clase y los bonos del trasfondo (+2/+1 o +1/+1/+1).
+- **Al final la app calcula** PV, CA, iniciativa, salvaciones, habilidades, CD y ataque de conjuro, espacios, recursos de nivel 1, rasgos; el equipo inicial entra al inventario (armas y armaduras equipadas) y los conjuros elegidos al libro.
+- **Apariencia:** arma una descripción para pegar en ChatGPT y generar el retrato, que luego se sube.
+- **Aprobación:** lo que crea un jugador llega a **DM → Personajes → Personajes por aprobar** (con aviso). El DM aprueba, pide cambios (el jugador ve el motivo y corrige) o descarta. Al aprobarse, el personaje se abre solo en el celular del jugador con su PIN. Lo que crea el DM entra directo. «Ficha a mano» sigue disponible para el DM.
+- **Opciones del creador (DM → Personajes):** especies y trasfondos propios del mundo, e ilustraciones de la Biblioteca para cada opción (si no, se usa el emblema de la app).
+
+## Subir de nivel
+
+- **El DM otorga el nivel** (por hitos): en DM → Personajes, botón **Subir de nivel** en cada tarjeta o **Subir de nivel a todo el grupo**.
+- **El jugador ve en su ficha** «¡Subiste a nivel N!» y un asistente: tira su dado de golpe (en la app o escribe el del dado físico) + CON; ve los rasgos nuevos de su clase según la tabla del SRD (los de subclase quedan como nota para el DM); en los niveles de Mejora de característica elige +2 / +1 +1 o una dote (dones épicos en el 19); si es lanzador, elige trucos y conjuros nuevos de su lista hasta el nivel de espacio que alcanza. El resumen muestra el antes → después.
+- **El DM revisa** en «Subidas de nivel por revisar»: aprueba, pide cambios o cancela. Al aprobar se recalculan competencia, salvaciones, habilidades, iniciativa, CD y ataque de conjuro, espacios, recursos (furias, Tomar aliento, puntos de concentración y de hechicería, Canalizar divinidad, Forma salvaje, Imponer las manos, Inspiración bárdica), rasgos e historial de niveles, y la Mesa anuncia «¡X alcanza el nivel N!» durante un minuto. Si el DM hace el asistente desde la ficha, se aplica directo.
+- Sin experiencia ni multiclase; la subclase se maneja en la historia.
+
+## Inventario y equipo
+
+- En **Mi personaje → Inventario**: solo el DM lo modifica (desde DM → Personajes → Ver ficha); el jugador lo consulta. Monedas (cobre, plata, electro, oro y platino), lo **equipado** y la **mochila**, con cantidades.
+- **Añadir al inventario:** armas y armaduras del SRD 5.2.1 (con nombre propio, bono mágico y daño extra opcionales), escudos y otros objetos (con bono a la CA si lo dan).
+- **Las armas equipadas** salen solas en **Ataques** con su bono y daño calculados: FUE para cuerpo a cuerpo, DES a distancia, el mayor si es sutil, más la competencia si la tiene (la app la propone según la clase y se puede cambiar) y el bono mágico. Las versátiles agregan la línea a dos manos y las arrojadizas la línea lanzada.
+- **La CA** se calcula con la armadura, el escudo y los objetos equipados (solo una armadura y un escudo a la vez). Sin nada equipado se usa la CA escrita en la ficha. «CA sin armadura» en el editor sirve para clases que la cambian.
+- **Pasar al inventario** convierte el «Equipo base» de la ficha en objetos y reconoce las armas y armaduras del SRD.
+- Cada ataque tiene **Atacar**, **Daño** y **Crít.**; en combate, lo que se tira queda listo en el panel **Atacar** para enviárselo al DM.
+
+## Libro de conjuros
+
+- **El DM da los conjuros:** en la ficha de cada personaje, **Libro de conjuros → Dar un conjuro** abre el catálogo del SRD 5.2.1 (339 conjuros, `reglas/conjuros.json`), con buscador, filtro por nivel y por clase. También se pueden crear **conjuros propios** del mundo, **ajustar** la tirada o el daño que la app sacó del texto, **quitar** conjuros y **pasar al libro** los que estaban escritos a mano en la ficha.
+- **El jugador los lanza:** cada conjuro muestra tiempo, alcance, duración y descripción. **Lanzar** gasta el espacio elegido, marca la concentración (y avisa si reemplaza otra) y tira el daño o la curación. Los trucos suben de daño con el nivel del personaje y los conjuros con espacios más altos suman sus dados extra.
+- **En combate:** los conjuros contra enemigos aparecen en el panel **Atacar**. Los de ataque se resuelven como un arma (contra la CA). Los de salvación permiten marcar varios objetivos; al DM le llega uno por objetivo con **Tirar su salvación** (usa el atributo de la plantilla del PNJ), **Todo el daño**, **Mitad** o **Sin daño**. El espacio se gasta al enviarlo. Las curaciones llenan el panel **Curar a un compañero**.
+- La CD y el ataque de conjuro salen de «Editar ficha» (si falta uno, se calcula con el otro).
+- Para regenerar el catálogo: `python3 herramientas/extraer_conjuros.py reglas/reglas-jugador.json reglas/conjuros.json`.
+
+## Combate (pestaña propia)
+
+- La pestaña **Combate** (junto a Mesa, Mi personaje, Historia, Reglas y DM) **solo aparece mientras hay un combate**. Al empezar, los celulares que estaban en la Mesa o en Mi personaje pasan solos a Combate; al terminar, vuelven a la Mesa. En **modo TV**, durante el combate se ve esta pestaña.
+- El DM **prepara** el combate en DM → Mesa: de los jugadores escribe el total que le dicen; de las criaturas escribe **lo que salió en su d20** y la app suma el modificador. Al sumar criaturas del banco, un d20 para el grupo.
+- **Todos ven**: turno y ronda en grande, orden de iniciativa, enemigos en escena con su salud aproximada, el mapa, el grupo y **Tiradas y resultados** (las tiradas de los jugadores con sus números; de las criaturas solo «golpea» o «falla»).
+- **Cada jugador** ve su estado (PV, CA, concentración, «¡Es tu turno!») y el panel **Atacar** (ataques, conjuros, dados físicos o de la app, enviar al DM, curar a un compañero).
+- **El DM** ve la cola de ataques de los jugadores (sugerencia por CA; para salvaciones de las criaturas escribe su d20 y la app suma el modificador), las **criaturas** con un formulario por ataque: contra quién, lo que salió en el d20 (la app suma el bono y compara con la CA) y lo que sumaron los dados de daño (la app agrega el modificador); **Golpea**, **Mitad** o **Falla** restan la vida y lo anotan. También turnos, sumar combatientes, terminar el combate y **Tus números** (solo el DM ve el detalle de sus tiradas). Ninguna tirada de criatura es automática.
+
+## Creador de personajes: formato de las listas
+
+| Lista | Una línea por elemento |
+|---|---|
+| Salvaciones y habilidades | `Atletismo +4` |
+| Ataques extra (conjuros de ataque y otros; las armas equipadas salen solas) | `Rayo de fuego \| +5 \| 1d10 fuego` |
+| Trucos y rasgos | `Nombre: descripción` |
+| Conjuros | `1 \| Curar heridas \| descripción` (el primer número es el nivel) |
+| Recursos con usos | `Segundo aliento \| 1 \| corto \| detalle opcional` (recarga: corto, largo o ninguna) |
+| Equipo | `Cota de malla` |
+
+## Importar fichas
+
+En **DM → Personajes → Importar fichas** se carga un archivo `.json` con este formato. Lo que no se sepa se deja vacío (`""`) y la app lo muestra como pendiente. Si el PIN falta o ya lo usa otro, la app asigna uno nuevo. Si ya existe un personaje con el mismo nombre, no se duplica.
+
+```json
+{
+  "formato": "mesa-del-dm/personajes",
+  "version": 1,
+  "personajes": [
+    {
+      "ficha": { "nombre": "Nombre", "raza": "", "clase": "", "nivel": 1, "pin": "1234", "pvMax": 10,
+                 "atributos": { "FUE": 10, "DES": 10, "CON": 10, "INT": 10, "SAB": 10, "CAR": 10 },
+                 "rasgos": [{ "nombre": "Rasgo", "texto": "Descripción" }], "hitos": ["Algo que pasó"] },
+      "secretos": "Lo que solo sabe el DM"
+    }
+  ]
+}
+```
+
+**Exportar fichas** descarga ese mismo archivo con todos los personajes (incluye retratos y secretos), útil como respaldo.
+
+## Importar entradas de Historia
+
+En **DM → Biblioteca → Importar entradas** se carga un `.json` con muchas entradas a la vez. Llegan **sin revelar**, salvo las que digan `"revelada": true`. Si una entrada ya existe (misma sección y título), se actualiza en vez de duplicarse.
+
+- `seccion`: `mundo`, `pnj`, `lugares`, `objetos`, `inscripciones` o `misterios`.
+- `titulo` es obligatorio; lo demás es opcional: `sub`, `texto`, `visto` y `dicho` (listas), `misterio`, `tipo` (solo en mundo: `hecho`, `dicho` o `misterio`), `resuelto` (solo en misterios).
+- `grupo`: nombre del grupo (arco, capítulo, región…). Si no existe, se crea. Los grupos se ven plegables en la Biblioteca y en la Historia de los jugadores.
+- `notasDM`: notas privadas del DM (spoilers, estadísticas, ideas). Solo se ven en DM → Biblioteca, nunca en la Historia de los jugadores, aunque la entrada esté revelada.
+- `imagen`: el nombre de una imagen de la Biblioteca. Si todavía no existe, la entrada la espera y se le asigna sola cuando subas una imagen con ese nombre.
+
+```json
+{
+  "formato": "mesa-del-dm/historia",
+  "version": 1,
+  "entradas": [
+    { "seccion": "pnj", "titulo": "Brolgar", "sub": "Herrero de la aldea", "texto": "Enano tuerto.",
+      "visto": ["Tiene una cicatriz de quemadura"], "dicho": ["Dice que conoció al rey"], "imagen": "Brolgar" },
+    { "seccion": "misterios", "titulo": "¿Quién apagó el faro?" }
+  ]
+}
+```
+
+**Exportar entradas** descarga ese mismo archivo con todo lo que hay en la Historia.
+
+## Importar el banco de PNJ
+
+En **DM → Banco PNJ → Importar** se carga un archivo `.json` con este formato. Solo el nombre es obligatorio. Si ya hay una plantilla con el mismo nombre, se actualiza. `ataques`, `rasgos` y `acciones` pueden ir como lista o como texto (una por línea, igual que en el formulario). `retrato` es el nombre de un retrato de la Biblioteca. **Exportar** descarga el mismo formato.
+
+```json
+{
+  "formato": "mesa-del-dm/banco",
+  "version": 1,
+  "plantillas": [
+    {
+      "nombre": "Bandido", "grupo": "Caminos", "tipo": "enemigo", "desc": "Humanoide mediano, neutral", "vd": "1/8",
+      "ca": 12, "caNota": "armadura de cuero", "pv": 11, "dadosPv": "2d8 + 2", "velocidad": "9 m", "ini": "+1",
+      "atributos": { "FUE": 11, "DES": 12, "CON": 12, "INT": 10, "SAB": 10, "CAR": 10 },
+      "otros": ["Idiomas: Común"],
+      "ataques": [{ "nombre": "Cimitarra", "bono": "+3", "dano": "1d6 + 1 cortante" }],
+      "rasgos": [], "acciones": [], "notas": "Huyen si cae el jefe", "retrato": ""
+    }
+  ]
+}
+```
+
+## Archivos
+
+| Archivo | Qué tiene |
+|---|---|
+| `index.html` | La página |
+| `config.js` | Conexión con Firebase y nombre de la campaña en la base de datos (`partidas/la_guarida`) |
+| `js/datos.js` | Listas fijas y la campaña vacía |
+| `js/sync.js` | Sincronización en vivo (Firebase) o de demostración |
+| `js/app.js` | Vistas, creador de personajes y panel del DM |
+| `reglas/creador.json` | Clases, especies y trasfondos del SRD para el creador de personajes |
+| `herramientas/extraer_creador.py` | Genera `reglas/creador.json` |
+| `reglas/conjuros.json` | Los 339 conjuros del SRD 5.2.1 para el libro de conjuros (se carga solo al dar conjuros) |
+| `herramientas/extraer_conjuros.py` | Saca los conjuros de `reglas/reglas-jugador.json` |
+| `js/equipo.js` | Armas y armaduras del SRD 5.2.1 y competencias por clase |
+| `js/dados.js` | Tiradas de dados y salud aproximada de los PNJ |
+| `js/reglas.js` | Lector de reglas: índice, buscador y dibujo de tablas y perfiles |
+| `reglas/reglas-jugador.json`, `reglas/reglas-dm.json` | El SRD 5.2.1 en español convertido a capítulos y secciones |
+| `css/estilo.css` | La estética |
+
+## Reglas de Firebase (Realtime Database → Reglas)
+
+```json
+{
+  "rules": {
+    "partidas": {
+      "$partida": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}
+```
+
+## Notas
+
+- Los PIN son una cortina entre amigos, no una contraseña: quien sepa usar las herramientas del navegador podría verlos.
+- Un dispositivo con el PIN del DM puede abrir todas las fichas sin su PIN.
+- **Borrar toda la campaña** (DM → Ajustes) deja la app vacía otra vez, incluido el PIN del DM.
+
+## Reglas y licencia
+
+Las pestañas de reglas usan el documento de referencia del sistema 5.2.1 en español. Esta obra incluye material procedente del documento de referencia del sistema 5.2.1 (“SRD 5.2.1”) de Wizards of the Coast LLC, disponible en https://www.dndbeyond.com/srd. La licencia sobre el SRD 5.2.1 se concede de acuerdo con la licencia internacional de atribución/reconocimiento 4.0 de Creative Commons, disponible en https://creativecommons.org/licenses/by/4.0/legalcode.
